@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <title>Инвестиционный калькулятор</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>invest<span class="brand-light">/calc</span></span>
+      </a>
+      <div class="data-status"><span class="status-dot"></span><span id="data-status">Загрузка данных…</span></div>
+    </header>
+
+    <section class="intro" id="top">
+      <div>
+        <p class="eyebrow">ИНВЕСТИЦИИ · ИСТОРИЧЕСКАЯ МОДЕЛЬ</p>
+        <h1>Проверьте стратегию<br class="desktop-break"> на истории рынка</h1>
+        <p class="intro-copy">Задайте разовый или ежемесячный взнос и распределите его между четырьмя видами инвестиций. Сравните номинальный и реальный результат.</p>
+      </div>
+      <div class="range-badge"><span class="range-icon">◷</span><span>Данные с <b id="data-range">января 2022</b></span></div>
+    </section>
+
+    <section class="workspace" aria-label="Калькулятор инвестиций">
+      <aside class="panel controls-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ВАШ ПЛАН</p><h2>Параметры</h2></div>
+          <span class="step-index">01</span>
+        </div>
+
+        <div class="mode-toggle" role="group" aria-label="Частота инвестирования">
+          <button type="button" class="active" data-mode="monthly">Каждый месяц</button>
+          <button type="button" data-mode="once">Один раз</button>
+        </div>
+        <label class="field-label" id="amount-label" for="amount">Ежемесячный взнос</label>
+        <div class="amount-field">
+          <input id="amount" type="number" min="0" step="100" value="10000" inputmode="decimal">
+          <select id="currency" aria-label="Валюта пополнения">
+            <option value="uah">₴ UAH</option>
+            <option value="usd">$ USD</option>
+          </select>
+        </div>
+
+        <div class="date-fields">
+          <label><span class="field-label">Начать с</span><input id="start-month" type="month" value="2022-01"></label>
+          <label><span class="field-label">Оценить на</span><input id="end-date" type="date"></label>
+        </div>
+
+        <label class="inflation-switch" for="inflation-toggle">
+          <span><strong>Учитывать инфляцию</strong><small>Показать стоимость в ценах месяца старта</small></span>
+          <input id="inflation-toggle" type="checkbox" checked>
+          <i class="switch-track" aria-hidden="true"></i>
+        </label>
+
+        <div class="allocation-heading">
+          <div><span class="field-label">Распределение суммы</span><span class="field-hint">Остаток останется в кэше</span></div>
+          <span class="allocation-total" id="allocation-total">100% инвестировано</span>
+        </div>
+
+        <div class="slider-list">
+          <div class="slider-row" data-asset="btc">
+            <div class="slider-caption"><span class="asset-name"><i class="asset-dot btc-dot"></i>Биткоин <small>BTC</small></span><output id="btc-value">40%</output></div>
+            <input id="btc-slider" type="range" min="0" max="100" step="1" value="40" aria-label="Доля биткоина">
+          </div>
+          <div class="slider-row" data-asset="gold">
+            <div class="slider-caption"><span class="asset-name"><i class="asset-dot gold-dot"></i>Золото <small>XAU</small></span><output id="gold-value">25%</output></div>
+            <input id="gold-slider" type="range" min="0" max="100" step="1" value="25" aria-label="Доля золота">
+          </div>
+          <div class="slider-row" data-asset="sp500">
+            <div class="slider-caption"><span class="asset-name"><i class="asset-dot sp-dot"></i>S&amp;P 500 <small>SPX</small></span><output id="sp500-value">20%</output></div>
+            <input id="sp500-slider" type="range" min="0" max="100" step="1" value="20" aria-label="Доля S&amp;P 500">
+          </div>
+          <div class="slider-row" data-asset="bonds">
+            <div class="slider-caption"><span class="asset-name"><i class="asset-dot bond-dot"></i>ОВДП <small>UAH · 16%</small></span><output id="bonds-value">15%</output></div>
+            <input id="bonds-slider" type="range" min="0" max="100" step="1" value="15" aria-label="Доля государственных облигаций">
+          </div>
+          <div class="slider-row" data-asset="usdBonds">
+            <div class="slider-caption"><span class="asset-name"><i class="asset-dot usd-bonds-dot"></i>ОВДП <small>USD · 3%</small></span><output id="usd-bonds-value">0%</output></div>
+            <input id="usd-bonds-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Доля долларовых государственных облигаций">
+          </div>
+          <div class="slider-row" data-asset="usdDeposit">
+            <div class="slider-caption"><span class="asset-name"><i class="asset-dot usd-deposit-dot"></i>Банковский депозит <small>USD · 1,5%</small></span><output id="usd-deposit-value">0%</output></div>
+            <input id="usd-deposit-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Доля долларового банковского депозита">
+          </div>
+          <div class="slider-row" data-asset="inzhurUah">
+            <div class="slider-caption"><span class="asset-name"><i class="asset-dot inzhur-uah-dot"></i>Інжур <small>UAH · 20%</small></span><output id="inzhur-uah-value">0%</output></div>
+            <input id="inzhur-uah-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Доля модельного сценария Інжур в гривне">
+          </div>
+          <div class="slider-row" data-asset="inzhurUsd">
+            <div class="slider-caption"><span class="asset-name"><i class="asset-dot inzhur-usd-dot"></i>Інжур <small>USD · 10%</small></span><output id="inzhur-usd-value">0%</output></div>
+            <input id="inzhur-usd-slider" type="range" min="0" max="100" step="1" value="0" aria-label="Доля модельного сценария Інжур в долларах">
+          </div>
+        </div>
+
+        <div class="allocation-bar" aria-label="Распределение портфеля">
+          <span class="bar-btc" id="bar-btc"></span><span class="bar-gold" id="bar-gold"></span><span class="bar-sp" id="bar-sp"></span><span class="bar-bonds" id="bar-bonds"></span><span class="bar-usd-bonds" id="bar-usd-bonds"></span><span class="bar-usd-deposit" id="bar-usd-deposit"></span><span class="bar-inzhur-uah" id="bar-inzhur-uah"></span><span class="bar-inzhur-usd" id="bar-inzhur-usd"></span><span class="bar-cash" id="bar-cash"></span>
+        </div>
+        <p class="controls-note">Нераспределённая часть остаётся кэшем в выбранной валюте без доходности. Модельные ставки до налогов: ОВДП UAH — 16%, ОВДП USD — 3%, банковский депозит USD — 1,5%. Для Інжур заложен минимальный ориентир 20% годовых в UAH и 10% в USD, с реинвестированием.</p>
+      </aside>
+
+      <section class="results-column" aria-live="polite">
+        <div class="hero-result">
+          <div class="hero-topline">
+            <span class="eyebrow" id="valuation-label">РЕАЛЬНАЯ СТОИМОСТЬ ПОРТФЕЛЯ</span>
+            <span class="as-of">На <b id="as-of-date">—</b></span>
+          </div>
+          <div class="hero-value" id="portfolio-value">—</div>
+          <div class="hero-foot"><span class="return-pill" id="nominal-return">—</span><span id="period-label">—</span></div>
+          <div class="hero-chart-wrap">
+            <canvas id="growth-chart" tabindex="0" aria-label="График стоимости портфеля и суммы взносов. Наведите курсор или выберите месяц стрелками"></canvas>
+            <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite" hidden>
+              <strong id="chart-tooltip-date"></strong>
+              <span>Портфель <b id="chart-tooltip-value"></b></span>
+              <span>Внесено <b id="chart-tooltip-invested"></b></span>
+              <span>Доходность к взносам <b id="chart-tooltip-return"></b></span>
+            </div>
+          </div>
+          <p class="chart-help">Наведите курсор или нажмите на месяц; повторное нажатие или Esc снимет подсказку.</p>
+          <div class="chart-legend"><span><i class="legend-dot legend-portfolio"></i><span id="portfolio-legend">Стоимость портфеля</span></span><span><i class="legend-dot legend-invested"></i><span id="invested-legend">Внесено</span></span></div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-label" id="invested-label">Взносы в ценах старта</span><strong id="invested-value">—</strong><span class="metric-sub" id="payment-count">—</span></article>
+          <article class="metric-card"><span class="metric-label">Результат минус взносы</span><strong id="nominal-profit">—</strong><span class="metric-sub">прибыль или убыток</span></article>
+          <article class="metric-card real-card"><span class="metric-label" id="return-label">Накопленная инфляция</span><strong id="inflation-value">—</strong><span class="metric-sub" id="real-return">—</span></article>
+          <article class="metric-card"><span class="metric-label">Макс. рост к взносам</span><strong id="max-growth">—</strong><span class="metric-sub" id="max-growth-date">—</span></article>
+          <article class="metric-card"><span class="metric-label">Макс. просадка</span><strong id="max-drawdown">—</strong><span class="metric-sub" id="max-drawdown-date">—</span></article>
+        </div>
+        <p class="data-note" id="cpi-gap-note" hidden></p>
+
+        <section class="panel breakdown-panel">
+          <div class="panel-heading breakdown-heading"><div><p class="eyebrow">СТРУКТУРА</p><h2>Портфель на дату оценки</h2></div><span class="breakdown-currency" id="breakdown-currency">UAH</span></div>
+          <div id="asset-breakdown" class="asset-breakdown"></div>
+        </section>
+      </section>
+
+      <aside class="panel rebalance-panel" aria-labelledby="rebalance-title">
+        <div class="panel-heading"><div><p class="eyebrow">НАСТРОЙКИ ПОРТФЕЛЯ</p><h2 id="rebalance-title">Ребалансировка</h2></div></div>
+        <div class="rebalance-options">
+          <div class="rebalance-option">
+            <label class="rebalance-option-title"><input id="rebalance-periodic" type="checkbox"><span>По расписанию</span></label>
+            <div class="rebalance-range-row"><input id="rebalance-interval" type="range" min="0" max="3" step="1" value="0" disabled aria-label="Интервал ребалансировки в месяцах"><output id="rebalance-interval-value">3 мес.</output></div>
+            <div class="rebalance-ticks rebalance-ticks-4"><span>3</span><span>6</span><span>9</span><span>12</span></div>
+          </div>
+          <div class="rebalance-option">
+            <label class="rebalance-option-title"><input id="rebalance-drift" type="checkbox"><span>По отклонению доли</span></label>
+            <div class="rebalance-range-row"><input id="rebalance-threshold" type="range" min="0" max="4" step="1" value="2" disabled aria-label="Отклонение от целевой доли в процентных пунктах"><output id="rebalance-threshold-value">3 п.п.</output></div>
+            <div class="rebalance-ticks rebalance-ticks-5"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+          </div>
+        </div>
+        <small class="rebalance-help">Достаточно включить любое условие. Интервал считается от начала стратегии; доли возвращаются к целевым. Комиссии и налоги не учитываются.</small>
+      </aside>
+    </section>
+
+    <footer class="page-footer">
+      <div class="method-copy"><strong>Как читать расчёт</strong><p>Разовый взнос вкладывается в начале выбранного месяца, ежемесячные — в начале каждого месяца. Взносы и долларовые инструменты конвертируются по официальному курсу НБУ. Поправка на CPI переводит итог и взносы в покупательную способность месяца старта. <span id="gold-source-note"></span> Модельные ставки до налогов: ОВДП UAH — 16%, ОВДП USD — 3%, банковский депозит USD — 1,5%; для Інжур — минимальный ориентир 20% UAH и 10% USD годовых с реинвестированием. Максимальная просадка учитывает пополнения; S&amp;P 500 показан без дивидендов.</p></div>
+      <details class="sources"><summary>Источники данных и обновление</summary><p id="sources-copy">Источники появятся после загрузки данных.</p><p class="refresh-note">Чтобы обновить историю, запустите <code>python download_data.py</code>.</p></details>
+      <span class="footer-date" id="updated-at">Локальный расчёт · без отправки данных</span>
+    </footer>
+  </main>
+</body>
+</html>
